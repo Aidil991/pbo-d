@@ -5,6 +5,10 @@ class LuasLingkaran {
     public const phi = 3.14;
     public int $jari;
 
+    public function __construct($isijari = 1) {
+        $this->jari = $isijari;
+    }
+    
     public function tampil($nama = 'ban') {
         $rumus = LuasLingkaran::phi * $this->jari * $this->jari;
         echo "Lingkaran {$nama} hasilnya adalah: {$rumus}";
@@ -14,9 +18,13 @@ class LuasLingkaran {
         echo "<br/>";
         echo "ini dari static";
     }
+
+    public function __destruct() {
+    echo "<br/>";
+    echo "udah ah cape";
+    }
 }
 
-$Lingkaran = new LuasLingkaran();
-$Lingkaran->jari = 7;
+$Lingkaran = new LuasLingkaran(7);
 $Lingkaran-> tampil('roda'); //panggil method
 LuasLingkaran::testing();
